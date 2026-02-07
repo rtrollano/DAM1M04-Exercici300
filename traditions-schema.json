@@ -1,0 +1,47 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "country": { "type": "string" },
+      "location": { "type": "string" },
+      "time_of_year": {
+        "type": "object",
+        "properties": {
+          "month": { "type": "string" },
+          "multi_day": { "type": "boolean" }
+        },
+        "required": ["month","multi_day"],
+        "additionalProperties": false
+      },
+      "origins": {
+        "type": "object",
+        "properties": {
+          "century": { "type": "integer" },
+          "background": { "type": "string" }
+        },
+        "required": ["century","background"],
+        "additionalProperties": false
+      },
+      "themes": { "type": "array" },
+      "activities": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string"},
+            "description": { "type": "string" }
+            },
+          "required": ["title", "description"],
+          "additionalProperties": false
+        }
+      },
+      "attendance_estimate": { "type": "integer" },
+      "unesco_recognized": { "type": "boolean" }
+    },
+    "required": ["name","country","location","time_of_year","origins","themes","activities","attendance_estimate","unesco_recognized"],
+    "additionalProperties": false
+  }
+}
+

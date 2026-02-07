@@ -1,0 +1,53 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string" },
+      "release_year": { "type": "integer" },
+      "release_date": { "type": "string", "format": "date" },
+      "director": { "type": "string" },
+      "runtime_min": { "type": "integer" },
+      "genres": { "type": "array" },
+      "countries": { "type": "array" },
+      "languages": { "type": "array" },
+      "box_office_usd": { "type": "integer" },
+      "cast": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "actor": { "type": "string"},
+            "role": { "type": "string" }
+            },
+          "required": ["actor", "role"],
+          "additionalProperties": false
+        }
+      },
+      "soundtrack_by": { "type": "string" },
+      "awards": {
+        "type": "object",
+        "properties": {
+          "oscars": { "type": "integer" },
+          "bafta": { "type": "integer" }
+        },
+        "required": ["oscars", "bafta"],
+        "additionalProperties": false
+      },
+      "ratings": {
+        "type": "object",
+        "properties": {
+          "imdb": { "type": "number" },
+          "metacritic": { "type": "integer" }
+        },
+        "required": ["imdb", "metacritic"],
+        "additionalProperties": false
+      }
+    },
+      "required": ["title","release_year","release_date","director","runtime_min","genres","countries","languages","box_office_usd","cast","soundtrack_by","awards","ratings"],
+    "additionalProperties": false
+  }
+}
+
+
+

@@ -1,0 +1,49 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "title": { "type": "string" },
+      "composer": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "period": { "type": "string" }
+        },
+        "required": ["name", "period"],
+        "additionalProperties": false
+      },
+      "librettist": { "type": "string" },
+      "premiere": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string" },
+          "venue": { "type": "string" },
+          "date": { "type": "string", "format": "date" }
+        },
+        "required": ["city", "venue","date"],
+        "additionalProperties": false
+      },
+      "language": { "type": "string" },
+      "duration_min": { "type": "integer" },
+      "act_count": { "type": "integer" },
+      "notable_arias": { "type": "array" },
+      "lead_roles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "character": { "type": "string"},
+            "voice_type": { "type": "string" }
+            },
+          "required": ["character", "voice_type"],
+          "additionalProperties": false
+        }
+      },
+      "themes": { "type": "array" }
+      },
+    "required": ["title","composer","librettist","premiere","language","duration_min","act_count","notable_arias","lead_roles","themes"],
+    "additionalProperties": false
+  }
+}
+
